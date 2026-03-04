@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Select Feature</title>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<h2>🖼 Image Editor</h2>
+
+<div>Upload | Features | Settings | Result</div>
+
+</div>
+
+<div class="hero">
+
+<h1>Creative Image Processing Studio</h1>
+
+<p>Transform, Compress and Enhance Images Instantly</p>
+
+</div>
+
+<div class="card">
+
+<h2>Image Metadata</h2>
+
+<div class="meta">
+
+<p><b>Width:</b> {{ metadata.width }} px</p>
+<p><b>Height:</b> {{ metadata.height }} px</p>
+<p><b>Format:</b> {{ metadata.format }}</p>
+<p><b>File Size:</b> {{ metadata.size }} KB</p>
+
+</div>
+
+<h2>Compress Image</h2>
+
+<form method="POST">
+
+<input type="hidden" name="compress" value="1">
+
+<input type="range" name="quality" min="10" max="90" value="50">
+
+<br><br>
+
+<button type="submit">Compress</button>
+
+</form>
+
+{% if compressed_size %}
+
+<p><b>Compressed Size:</b> {{ compressed_size }} KB</p>
+
+{% endif %}
+
+<h2>Select Feature</h2>
+
+<form method="POST">
+
+<div class="features">
+
+<button class="feature-btn" name="feature" value="gray">
+ Grayscale
+</button>
+
+<button class="feature-btn" name="feature" value="negative">
+ Negative
+</button>
+
+<button class="feature-btn" name="feature" value="brightness">
+ Brightness
+</button>
+
+<button class="feature-btn" name="feature" value="rotate">
+ Rotate
+</button>
+
+<button class="feature-btn" name="feature" value="resize">
+ Resize
+</button>
+
+<button class="feature-btn" name="feature" value="flip">
+ Flip
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

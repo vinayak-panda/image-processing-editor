@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Adjust Settings</title>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>Adjust Image Settings</h1>
+
+<form method="POST">
+
+{% if feature == "brightness" %}
+
+<h3>Brightness Level</h3>
+
+<input type="range" name="brightness" min="0" max="100" value="50" class="slider">
+
+{% endif %}
+
+{% if feature == "rotate" %}
+
+<h3>Rotation Angle</h3>
+
+<input type="number" name="angle" value="90">
+
+{% endif %}
+
+{% if feature == "resize" %}
+
+<h3>Resize Image</h3>
+
+Width
+<input type="number" name="width" value="300">
+
+Height
+<input type="number" name="height" value="300">
+
+{% endif %}
+
+{% if feature == "flip" %}
+
+<h3>Flip Image</h3>
+
+<select name="flip_type">
+
+<option value="horizontal">Horizontal</option>
+<option value="vertical">Vertical</option>
+
+</select>
+
+{% endif %}
+
+{% if feature == "gray" or feature == "negative" %}
+
+<p>No additional settings required.</p>
+
+{% endif %}
+
+<br><br>
+
+<button type="submit">Apply Changes</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Image Result</title>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+<style>
+
+.images{
+
+display:flex;
+justify-content:center;
+gap:30px;
+margin-top:20px;
+
+}
+
+.images img{
+
+border-radius:10px;
+border:2px solid #eee;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+
+}
+
+.metadata{
+
+margin-top:25px;
+background:#f9f9f9;
+padding:20px;
+border-radius:10px;
+
+}
+
+.compress{
+
+margin-top:20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1> Image Processing Result</h1>
+
+<div class="images">
+
+<div>
+
+<h3>Original Image</h3>
+
+<img src="{{ original }}" width="250">
+
+</div>
+
+<div>
+
+<h3>Processed Image</h3>
+
+<img src="{{ output }}" width="250">
+
+</div>
+
+</div>
+
+<div class="compress">
+
+<h2> Compress Image</h2>
+
+<form method="POST">
+
+<p>Compression Quality</p>
+
+<input type="range" name="quality" min="10" max="90" value="50" class="slider">
+
+<br>
+
+<button type="submit">Compress Image</button>
+
+</form>
+
+{% if compressed_size %}
+
+<p><b>Compressed File Size:</b> {{ compressed_size }} KB</p>
+
+{% endif %}
+
+</div>
+
+<br>
+
+<a href="{{ output }}" download>
+
+<button>⬇ Download Processed Image</button>
+
+</a>
+
+<br><br>
+
+<a href="/">
+
+<button> Edit Another Image</button>
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
